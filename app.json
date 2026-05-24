@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "SafeGap",
+    "slug": "SafeGap",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/logo.png",
+    "scheme": "safegap",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "SafeGap uses the camera to monitor the vehicle ahead and calculate a safe following distance.",
+        "NSLocationWhenInUseUsageDescription": "SafeGap uses your speed to determine the minimum safe gap from the vehicle ahead."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1C252E",
+        "foregroundImage": "./assets/logo.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/logo.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SafeGap to access your camera to scan the road ahead."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow SafeGap to access your location to measure driving speed."
+        }
+      ],
+      "expo-splash-screen"
+    ]
+  }
+}
